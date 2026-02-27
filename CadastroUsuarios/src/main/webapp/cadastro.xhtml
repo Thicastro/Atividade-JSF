@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:h="jakarta.faces.html"
+	xmlns:f="jakarta.faces.core">
+<h:head>
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Atividade 3 - Cadastro de Usuários</title>
+	<h:outputStylesheet library="css" name="main.css" />
+</h:head>
+<h:body>
+
+	<div class="container-central">
+		<h:form id="meuForm" prependId="false">
+			<div class="card">
+				<h2 class="titulo">Cadastro de Usuário</h2>
+				<p class="subtitulo">Insira o nome do novo usuário no campo
+					abaixo</p>
+
+				<h:panelGrid columns="1" styleClass="grid-campos"
+					style="width: 100%;">
+					<h:outputLabel value="Nome de Usuário" for="campoNome"
+						styleClass="label-custom" />
+
+					<h:inputText id="campoNome" value="#{pessoaClass.nome}"
+						styleClass="input-texto" />
+
+					<h:message for="campoNome" styleClass="erro-mensagem" />
+
+					<h:commandButton value="Cadastrar Usuário"
+						action="#{pessoaClass.adicionar}" styleClass="botao-enviar" />
+				</h:panelGrid>
+
+				<div class="divider"></div>
+
+				<h3 class="lista-titulo">Resultados</h3>
+				<div class="lista-box">
+					<h:dataTable value="#{pessoaClass.nomesCadastrados}" var="n"
+						style="width:100%">
+						<h:column>
+							<h:outputText value="#{n}" styleClass="item-lista" />
+						</h:column>
+					</h:dataTable>
+				</div>
+			</div>
+		</h:form>
+	</div>
+
+</h:body>
+</html>
